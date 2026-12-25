@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Locale;
+import java.util.List;
 
 @Service
 public class StaffService {
@@ -32,6 +32,16 @@ public class StaffService {
 
         staffData.setEmailAddress(email);
         staffData.setPhoneNumber(phoneNumber);
+        staffData.setStaffId(null);
         return staffRepo.save(staffData);
+    }
+
+    public List<Staff> getStaff() {
+        return staffRepo.findAll();
+    }
+
+    public Staff getParticularStaff(String staffId) {
+        return staffRepo.findById(staffId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Staff not found"));
     }
 }

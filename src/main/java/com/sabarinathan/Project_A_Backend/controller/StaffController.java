@@ -4,10 +4,9 @@ import com.sabarinathan.Project_A_Backend.model.Staff;
 import com.sabarinathan.Project_A_Backend.service.StaffService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/staff")
@@ -26,5 +25,13 @@ public class StaffController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         }
+    }
+    @GetMapping("/getStaffDetails")
+    public ResponseEntity<List<Staff>> getStaff() {
+        return ResponseEntity.ok(service.getStaff());
+    }
+    @GetMapping("/particularStaff/{staffId}")
+    public ResponseEntity<Staff> getParticularStaff(@PathVariable String staffId) {
+        return ResponseEntity.ok(service.getParticularStaff(staffId));
     }
 }

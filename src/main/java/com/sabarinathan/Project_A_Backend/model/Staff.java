@@ -1,6 +1,7 @@
 package com.sabarinathan.Project_A_Backend.model;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Date;
@@ -11,7 +12,11 @@ public class Staff {
     @Id
     private String staffId;
     private String fullName;
+
+    @Indexed(unique = true)
     private String emailAddress;
+
+    @Indexed(unique = true)
     private String phoneNumber;
     private Date dateOfBirth;
     private String gender;
@@ -36,8 +41,7 @@ public class Staff {
 
     public Staff() {}
 
-    public Staff(String staffId, String fullName, String emailAddress, String phoneNumber, Date dateOfBirth, String gender, String bloodGroup, String street, String city, String state, Integer pincode, String staffCategory, String designation, String department, String highestQualification, Integer experience, String subjects, String employmentType, String status, Date dateOfJoining, Integer salary, String contactName, String relationShip, String contactPhone) {
-        this.staffId = staffId;
+    public Staff(String fullName, String emailAddress, String phoneNumber, Date dateOfBirth, String gender, String bloodGroup, String street, String city, String state, Integer pincode, String staffCategory, String designation, String department, String highestQualification, Integer experience, String subjects, String employmentType, String status, Date dateOfJoining, Integer salary, String contactName, String relationShip, String contactPhone) {
         this.fullName = fullName;
         this.emailAddress = emailAddress;
         this.phoneNumber = phoneNumber;
