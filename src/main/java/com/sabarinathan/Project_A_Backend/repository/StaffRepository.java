@@ -7,5 +7,8 @@ public interface StaffRepository extends MongoRepository<Staff, String> {
 
     boolean existsByEmailAddress(String emailAddress);
     boolean existsByPhoneNumber(String phoneNumber);
+
+    boolean existsByEmailAddressAndStaffIdNot(String emailAddress, String staffId);
+    boolean existsByPhoneNumberAndStaffIdNot(String phoneNumber, String staffId);
 }
 

@@ -34,4 +34,14 @@ public class StaffController {
     public ResponseEntity<Staff> getParticularStaff(@PathVariable String staffId) {
         return ResponseEntity.ok(service.getParticularStaff(staffId));
     }
+    @PutMapping("/updateStaff/{staffId}")
+    public ResponseEntity<Staff> updateStaff(@PathVariable String staffId, @RequestBody Staff staffData) {
+        Staff updatedStaff = service.updateStaff(staffId, staffData);
+        return ResponseEntity.ok(updatedStaff);
+    }
+    @DeleteMapping("/deleteStaff/{staffId}")
+    public ResponseEntity<String> deleteStaff(@PathVariable String staffId) {
+        String message = service.deleteStaff(staffId);
+        return ResponseEntity.ok(message);
+    }
 }

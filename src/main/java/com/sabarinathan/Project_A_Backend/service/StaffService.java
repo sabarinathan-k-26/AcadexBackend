@@ -18,7 +18,6 @@ public class StaffService {
     }
 
     public Staff addStaff(Staff staffData) {
-        System.out.println("this is the StaffData = " + staffData);
 
         String email = staffData.getEmailAddress().trim();
         String phoneNumber = staffData.getPhoneNumber().trim();
@@ -43,5 +42,40 @@ public class StaffService {
     public Staff getParticularStaff(String staffId) {
         return staffRepo.findById(staffId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Staff not found"));
+    }
+
+    public Staff updateStaff(String staffId, Staff staffData) {
+        Staff existing = staffRepo.findById(staffId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Staff not found"));
+
+        if (staffData.getEmailAddress() == null || staffData.getEmailAddress().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email is required");
+        }
+        if (staffData.getPhoneNumber() == null || staffData.getPhoneNumber().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phone number is required");
+        }
+
+        String email = staffData.getEmailAddress().trim();
+        String phoneNumber = staffData.getPhoneNumber().trim();
+
+        if (staffRepo.existsByEmailAddressAndStaffIdNot(email, staffId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists");
+        }
+        if (staffRepo.existsByPhoneNumberAndStaffIdNot(phoneNumber, staffId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone number already exists");
+        }
+
+        staffData.setStaffId(existing.getStaffId());
+        staffData.setEmailAddress(email);
+        staffData.setPhoneNumber(phoneNumber);
+        return staffRepo.save(staffData);
+    }
+
+    public String deleteStaff(String staffId) {
+        if (!staffRepo.existsById(staffId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Staff not found");
+        }
+        staffRepo.deleteById(staffId);
+        return "Staff deleted successfully";
     }
 }
